@@ -1,11 +1,11 @@
 # .gitignore 範例
 
 # 忽略所有資料夾內容，但保留資料夾結構 (如果需要的話)
-data/raw_data/
+data/raw_data/*
 !data/raw_data/.gitkeep
-data/interim/
+data/interim/*
 !data/interim/.gitkeep
-data/results/
+data/results/*
 !data/results/.gitkeep
 
 # 忽略中介檔與 API 紀錄
