@@ -20,6 +20,7 @@ Execute the following four steps sequentially via `main.py`.
 
 ### Step 1: Build Prompts
 Packages the data into JSONL files formatted for the Batch API.
+
 ⚠️ **Note**: You must provide at least one modality parameter: `--img` (images) or `--desc` (clinical descriptions).
 
 ```bash
@@ -50,7 +51,8 @@ python main.py check-status --provider openai gemini
 ```
 
 *(To check historical tasks, you can manually override by appending `--job-id YOUR_ID`)*
-⚠️ **Note**: When re-running experiments, please remember to manually move or delect the old generated JSONL files. This prevents the error of the code.
+
+⚠️ **Note**: When re-running experiments, please remember to manually move or delete the old generated JSONL files. This prevents the error in the code.
 
 ### Step 4: Analyze
 
