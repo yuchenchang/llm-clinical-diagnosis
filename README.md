@@ -15,9 +15,7 @@ It can also re-rank GestaltMatcher predictions with an LLM.
 - Batch job submission and status tracking (OpenAI, Gemini)
 - Structured JSON output (rank + OMIM ID)
 - Cross-model comparison report
-
-## Evaluation
-Top-K accuracy: a case counts as correct if the true diagnosis appears among the model's top K ranked suggestions.
+- Top-K accuracy evaluation: a case counts as correct if the true diagnosis appears among the model's top K ranked suggestions.
 
 ## 1. Data Setup
 
