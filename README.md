@@ -1,14 +1,32 @@
-# LLM Clinical Diagnostic Pipeline - Internal Handover
+# LLM Clinical Diagnostic Pipeline
 
-This project automates the generation and evaluation of LLM (OpenAI / Gemini) Batch API tasks for genetic syndrome diagnosis. To comply with data privacy regulations, real patient images and prediction data have been excluded from this repository.
 
-## 1. Data Setup (Internal Use Only)
+A command-line pipeline to generate and evaluate LLM-based diagnoses for genetic syndromes, using the OpenAI and Gemini Batch APIs.
 
-Please obtain the raw data archive (`raw_data.zip`) internally. Extract and place the files into their respective empty directories:
+Given facial images and/or clinical descriptions, the pipeline builds batch prompts, submits and tracks batch jobs, enforces structured JSON output, and scores the results against ground truth (Top-K accuracy).
+It can also re-rank GestaltMatcher predictions with an LLM.
 
-*   **Patient Facial Images**: Place in `data/raw/image/` (must be `.jpg` format).
-*   **GestaltMatcher Predictions**: Place in `data/raw/GestaltMatcher-output/` (must be `.json` format).
-*   **Other Metadata (TSV/CSV)**: Place according to the paths defined in `config.py`.
+> **This repository contains no patient data, images, or model
+> predictions.** The pipeline expects you to provide your own data in
+> the format described below.
+
+## Features
+- Prompt building for text, image, or combined input
+- Batch job submission and status tracking (OpenAI, Gemini)
+- Structured JSON output (rank + OMIM ID)
+- Cross-model comparison report
+
+## Evaluation
+Top-K accuracy: a case counts as correct if the true diagnosis appears among the model's top K ranked suggestions.
+
+## 1. Data Setup
+
+This repository contains no patient data, images, or predictions. The data can be requested via the research group.
+
+Expected input:
+- Images: `.jpg`, one file per case, in `data/raw/image/`
+- GestaltMatcher output: `.json`, in `data/raw/GestaltMatcher-output/`
+- Metadata: TSV/CSV, paths defined in `config.py`
 
 ## 2. Configuration
 
